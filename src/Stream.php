@@ -94,7 +94,7 @@ class Stream {
 		$foreground ??= $this->outputForeground;
 		$background ??= $this->outputBackground;
 
-		$message = $this->wrapInPalette($message, $foreground, $background);
+		$message = $this->wrapInFormatting($message, $foreground, $background);
 		$this->getNamedStream($streamName)->fwrite($message);
 	}
 
@@ -179,7 +179,7 @@ class Stream {
 		}
 	}
 
-	private function wrapInPalette(
+	private function wrapInFormatting(
 		string $message,
 		?Palette $foreground = null,
 		?Palette $background = null

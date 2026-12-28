@@ -263,14 +263,14 @@ class StreamTest extends TestCase {
 		);
 	}
 
-	public function testWrapInPalette_withNoPaletteReturnsMessage():void {
+	public function testWrapInFormatting_withNoFormattingReturnsMessage():void {
 		$stream = new Stream(
 			"php://memory",
 			"php://memory",
 			"php://memory"
 		);
 		$reflection = new \ReflectionClass($stream);
-		$method = $reflection->getMethod("wrapInPalette");
+		$method = $reflection->getMethod("wrapInFormatting");
 
 		$output = $method->invoke($stream, "plain", null, null);
 		self::assertSame("plain", $output);
